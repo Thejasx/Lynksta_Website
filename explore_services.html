@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Services - Lynksta IT Solutions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            background-color: #000;
+        }
+
+        .navbar {
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #fff;
+            border-radius: 10px;
+            position: sticky;
+            top: 10px;
+            z-index: 1000;
+            padding: 10px 0;
+            width: 90%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .navbar .navbar-brand {
+            color: #fff;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .navbar-brand img {
+            width: 40px;
+            height: auto;
+            margin-right: 10px;
+        }
+
+        .navbar .nav-link {
+            color: #fff;
+            margin: 0 15px;
+        }
+
+        .hero-section {
+            padding: 100px 0 60px;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('/officeautomation.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff, #ff2f00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .service-list {
+            padding: 80px 0;
+        }
+
+        .service-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .service-item:hover {
+            border-color: #ff2f00;
+            background: rgba(255, 255, 255, 0.08);
+            transform: scale(1.02);
+        }
+
+        .service-item h3 {
+            color: #ff2f00;
+            margin-bottom: 20px;
+        }
+
+        .footer-section {
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="/logo.png" alt="Logo" />
+                Lynksta
+            </a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container">
+            <h1>Our Expert Services</h1>
+            <p class="lead">From concept to deployment, we provide end-to-end technology solutions.</p>
+        </div>
+    </header>
+
+    <section class="service-list">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="service-item">
+                        <h3>Web Development</h3>
+                        <p>We build high-performance, scalable web applications using the latest frameworks. Our designs
+                            are responsive, SEO-optimized, and built for speed.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="service-item">
+                        <h3>UI/UX Design</h3>
+                        <p>Our design team creates intuitive user interfaces that provide exceptional user experiences.
+                            We focus on usability, aesthetics, and brand consistency.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="service-item">
+                        <h3>Home & Office Automation</h3>
+                        <p>Transform your space with our smart automation systems. Control lighting, security, and
+                            appliances with ease through integrated IoT solutions.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="service-item">
+                        <h3>AI & AI Agents</h3>
+                        <p>Leverage the power of Artificial Intelligence. We develop custom AI agents and machine
+                            learning models to automate your business workflows.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="service-item">
+                        <h3>Embedded Systems</h3>
+                        <p>Specialized hardware needs specialized software. We design and program embedded systems for
+                            industrial, medical, and consumer electronics.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="service-item">
+                        <h3>Software Maintenance</h3>
+                        <p>Ongoing support and updates to ensure your digital products continue to perform at their best
+                            as technology evolves.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-section">
+        <div class="container">
+            <p class="text-secondary">&copy; 2026 Lynksta IT Solutions. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Lynksta IT Solutions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            background-color: #000;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #fff;
+            border-radius: 10px;
+            position: sticky;
+            top: 10px;
+            z-index: 1000;
+            padding: 10px 0;
+            width: 90%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .navbar .navbar-brand {
+            color: #fff;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .navbar-brand img {
+            width: 40px;
+            height: auto;
+            margin-right: 10px;
+        }
+
+        .navbar .nav-link {
+            color: #fff;
+            margin: 0 15px;
+            font-size: 1rem;
+        }
+
+        .hero-section {
+            padding: 100px 0 60px;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('/img.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff, #ff2f00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-content {
+            padding: 80px 0;
+        }
+
+        .about-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff2f00;
+        }
+
+        .about-card h3 {
+            color: #ff2f00;
+            margin-bottom: 20px;
+        }
+
+        .footer-section {
+            background-color: #080808;
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-custom {
+            background-color: #bfff00;
+            color: #000;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="/logo.png" alt="Logo" />
+                Lynksta
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html">About us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container">
+            <h1>Driving Innovation with Lynksta</h1>
+            <p class="lead">We are committed to delivering cutting-edge IT solutions that empower businesses to thrive
+                in the digital age.</p>
+        </div>
+    </header>
+
+    <section class="about-content">
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-md-6">
+                    <div class="about-card">
+                        <h3>Our Mission</h3>
+                        <p>To provide high-quality, innovative, and cost-effective IT services that solve real-world
+                            problems and drive growth for our clients. We believe in the power of technology to
+                            transform lives and businesses.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="about-card">
+                        <h3>Our Vision</h3>
+                        <p>To be a global leader in IT solutions, recognized for our excellence, creativity, and
+                            commitment to client success. We aim to set new standards in AI, IoT, and Web Development.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6">
+                    <h2 class="mb-4">Why Choose Us?</h2>
+                    <p>At Lynksta, we combine deep technical expertise with a passion for innovation. Our team of
+                        experts is dedicated to understanding your unique needs and delivering solutions that exceed
+                        your expectations.</p>
+                    <ul>
+                        <li>Expertise in AI & Machine Learning</li>
+                        <li>Cutting-edge Web & Mobile Development</li>
+                        <li>Seamless IoT & Automation Integration</li>
+                        <li>Client-Centric Approach</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6">
+                    <img src="/img.jpg" alt="Our Team" class="img-fluid rounded-4 shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-section">
+        <div class="container text-center">
+            <h3 class="fw-bold mb-4">Lynksta IT Solutions</h3>
+            <p class="text-secondary mb-4">Transforming ideas into digital reality.</p>
+            <div class="mb-4">
+                <a href="#" class="text-white mx-2">Facebook</a>
+                <a href="#" class="text-white mx-2">Twitter</a>
+                <a href="#" class="text-white mx-2">LinkedIn</a>
+                <a href="#" class="text-white mx-2">Instagram</a>
+            </div>
+            <p class="small text-secondary">&copy; 2026 Lynksta IT Solutions. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

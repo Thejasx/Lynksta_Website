@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outskill</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+            background-color: #000;
+            /* Set plain black background for the entire page */
+        }
+
+        .content {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 15px;
+            position: relative;
+            /* Make .content a positioning context for the video */
+            overflow: hidden;
+            /* Ensure video doesn't overflow */
+        }
+
+        .video-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            will-change: transform, opacity;
+            /* Hardware acceleration */
+            backface-visibility: hidden;
+            perspective: 1000;
+        }
+
+        .navbar {
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #fff;
+            border-radius: 10px;
+            position: sticky;
+            top: 10px;
+            z-index: 1000;
+            padding: 10px 0;
+            width: 90%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .navbar .navbar-brand {
+            color: #fff;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .navbar-brand img {
+            width: 40px;
+            height: auto;
+            margin-right: 10px;
+        }
+
+        .navbar .navbar-brand span {
+            margin-right: 5px;
+            font-size: 1rem;
+        }
+
+        .navbar .nav-link {
+            color: #fff;
+            margin: 0 15px;
+            font-size: 1rem;
+        }
+
+        .navbar .btn {
+            margin-left: 10px;
+            padding: 5px 15px;
+            font-size: 0.9rem;
+        }
+
+        .btn-explore {
+            background-color: #bfff00;
+            color: #000;
+            border: none;
+        }
+
+        .btn-mentor {
+            background-color: #bfff00;
+            color: #000;
+            border: none;
+        }
+
+        .content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-lg {
+            padding: 10px 30px;
+            font-size: 1.1rem;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        .who-section {
+            background: #000;
+            /* Plain black background */
+            padding: 50px 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 20px auto;
+            width: 90%;
+        }
+
+        .who-section h4 {
+            font-size: 1rem;
+            color: #a9a9a9;
+            margin-bottom: 10px;
+        }
+
+        .who-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .who-section .person-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .who-section .person {
+            text-align: center;
+            width: 150px;
+        }
+
+        .who-section .person h5 {
+            font-size: 1.2rem;
+            margin: 10px 0 5px;
+        }
+
+        .who-section .person p {
+            font-size: 0.9rem;
+            color: #fff;
+        }
+
+        .company-features {
+            background-color: rgba(1, 2, 0, 0.8);
+            font-family: 'Poppins', sans-serif;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            margin-top: 2rem;
+            border-radius: 10px;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 0.5s ease-in-out;
+        }
+
+        .company-features.visible {
+            opacity: 1;
+            transform: scale(1);
+            animation: shine 2s infinite ease-in-out;
+        }
+
+        @keyframes shine {
+
+            0%,
+            100% {
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), 0 0 10px rgba(255, 215, 0, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 215, 0, 0.7);
+            }
+        }
+
+        .company-features h3 {
+            font-weight: 600;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .company-features ul li {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .company-features ul li strong {
+            font-weight: 600;
+        }
+
+        .services-section {
+            background: #000;
+            /* Plain black background */
+            padding: 70px 20px 50px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 20px auto;
+            width: 90%;
+            position: relative;
+            overflow: hidden;
+            will-change: transform;
+        }
+
+        .services-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .carousel-item {
+            padding: 20px 15px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            height: 100%;
+            color: #fff;
+            transition: transform 0.3s ease;
+            overflow: hidden;
+            position: relative;
+            will-change: transform;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-card a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            height: 100%;
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: opacity 0.3s ease;
+            loading: lazy;
+            backface-visibility: hidden;
+        }
+
+        .service-card:hover img {
+            opacity: 0.9;
+        }
+
+        .service-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 5%;
+            background: rgba(0, 0, 0, 0.5);
+            will-change: transform;
+        }
+
+        .video-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .video-section h1 {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            /* Responsive font size */
+            color: #ffd700;
+            margin-bottom: 15px;
+            text-align: center;
+            text-shadow: 2px 2px 4px #000;
+
+        }
+
+        .video-section video {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            /* Standard 16:9 aspect ratio */
+            border: 5px solid #ffd700;
+            border-radius: 10px;
+            object-fit: cover;
+            /* Ensures video fills the container while maintaining aspect ratio */
+        }
+
+        .video-content {
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .video-content h1 {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            /* Responsive font size */
+            color: #ffd700;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        .video-content p {
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            /* Responsive font size */
+            color: #ffd700;
+            max-width: 80%;
+            margin: 0 auto 20px;
+            text-shadow: 1px 1px 3px #000;
+        }
+
+        .dashboard-section {
+            padding: 60px 0;
+        }
+
+        .card {
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgb(8, 3, 5), #ff2f00);
+            color: aliceblue;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .green-card {
+            background: linear-gradient(135deg, rgb(8, 3, 5), #ff2f00);
+        }
+
+        .green-card h4,
+        .green-card p {
+            color: #fff;
+        }
+
+        .stat-bar {
+            height: 120px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            color: rgb(20, 87, 146);
+        }
+
+        .bar {
+            width: 10px;
+            background-color: #9af2e8;
+            border-radius: 4px;
+            animation: grow 1.5s infinite ease-in-out alternate;
+        }
+
+        .dashboard-section h2 {
+            font-size: 2.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .dashboard-section p.small {
+            color: #aaa;
+        }
+
+        .text-secondary1 {
+            color: #ff1500 !important;
+            /* bright yellow */
+        }
+
+        .digital-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            width: 100%;
+            flex-wrap: wrap;
+            gap: 3rem;
+        }
+
+        /* ========== LEFT CONTENT ========== */
+        .digital-text {
+            flex: 1 1 450px;
+        }
+
+        .digital-text h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .digital-text h1 span {
+            background: linear-gradient(135deg, #2b1a1a, #ff2f00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .features {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .feature-icon {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff2600, #ff00cc);
+            margin-top: 6px;
+            flex-shrink: 0;
+        }
+
+        .feature-content h3 {
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.25rem;
+            text-transform: uppercase;
+        }
+
+        .feature-content p {
+            font-size: 0.9rem;
+            line-height: 1.4rem;
+            color: #b8b8c8;
+            max-width: 400px;
+        }
+
+        /* ========== RIGHT VISUAL ========== */
+        .digital-visual {
+            flex: 1 1 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .sphere {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #731403, #0c0b0c 70%);
+            box-shadow: inset -30px -30px 60px rgba(0, 0, 0, 0.6),
+                0 0 80px rgba(98, 166, 3, 0.4);
+            overflow: hidden;
+        }
+
+        .sphere::before,
+        .sphere::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #d01a02, #0d1401 70%);
+            filter: blur(20px);
+        }
+
+        .sphere::before {
+            width: 220px;
+            height: 220px;
+            top: 40px;
+            left: 40px;
+            opacity: 0.5;
+        }
+
+        .sphere::after {
+            width: 180px;
+            height: 180px;
+            top: 80px;
+            left: 60px;
+            opacity: 0.3;
+        }
+
+        .glowing-text {
+            color: #fff;
+            text-shadow: 0 0 10px #a3f516, 0 0 20px #97df2c, 0 0 40px #112521;
+        }
+
+        .testimonial-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 25px rgba(154, 255, 236, 0.6);
+        }
+
+        .glowing-text {
+            color: #ff2f00;
+            text-shadow: 0 0 10px #f4420b, 0 0 30px #000000, 0 0 60px #070e0b;
+        }
+
+        .card1 {
+            transition: all 0.3s ease;
+        }
+
+        .card1:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 0 30px rgba(0, 255, 157, 0.3);
+        }
+
+        .object-fit-cover {
+            object-fit: cover;
+        }
+
+        /* ========== RESPONSIVE DESIGN ========== */
+        @media (max-width: 992px) {
+            .digital-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .digital-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .feature {
+                justify-content: center;
+                text-align: left;
+            }
+
+            .sphere {
+                width: 250px;
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .digital-text h1 {
+                font-size: 2rem;
+            }
+
+            .feature-content p {
+                font-size: 0.85rem;
+            }
+
+            .sphere {
+                width: 200px;
+                height: 200px;
+            }
+        }
+
+
+
+        @keyframes grow {
+            from {
+                height: 20px;
+                opacity: 0.7;
+            }
+
+            to {
+                height: 90px;
+                opacity: 1;
+            }
+        }
+
+        .video-card video {
+            width: 100%;
+            border-radius: 12px;
+        }
+
+        .badge-custom {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 0.9rem;
+        }
+
+        .highlight {
+            color: #ccbb00;
+            font-weight: 600;
+        }
+
+        @media (min-width: 992px) {
+            .carousel-item .row {
+                display: flex;
+                justify-content: center;
+            }
+
+            .carousel-item .col-lg-3 {
+                flex: 0 0 25%;
+                max-width: 25%;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 991.98px) {
+            .carousel-item .row {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .carousel-item .col-md-4 {
+                flex: 0 0 33.333%;
+                max-width: 33.333%;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .carousel-item .row {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .carousel-item .col-sm-6 {
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar .nav-link {
+                margin: 0 10px;
+            }
+
+            .navbar .btn {
+                margin-left: 5px;
+            }
+
+            .content h1 {
+                font-size: 2.5rem;
+            }
+
+            .content p {
+                font-size: 1rem;
+            }
+
+            .who-section h2 {
+                font-size: 2rem;
+            }
+
+            .who-section .person {
+                width: 120px;
+            }
+
+            .company-features h3 {
+                font-size: 1.5rem;
+            }
+
+            .company-features ul li {
+                font-size: 1rem;
+            }
+
+            .services-section h2 {
+                font-size: 2rem;
+            }
+
+            .service-card h4 {
+                font-size: 1.3rem;
+            }
+
+            .service-card p {
+                font-size: 0.9rem;
+            }
+
+            .service-card img {
+                height: 120px;
+            }
+
+            .video-section video {
+                border-width: 3px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .navbar .nav-link {
+                margin: 0 5px;
+            }
+
+            .navbar .btn {
+                margin-left: 5px;
+            }
+
+            .content h1 {
+                font-size: 2rem;
+            }
+
+            .content p {
+                font-size: 0.9rem;
+            }
+
+            .btn-lg {
+                padding: 8px 20px;
+            }
+
+            .who-section h2 {
+                font-size: 1.5rem;
+            }
+
+            .who-section .person {
+                width: 100px;
+            }
+
+            .company-features h3 {
+                font-size: 1.3rem;
+            }
+
+            .company-features ul li {
+                font-size: 0.9rem;
+            }
+
+            .services-section h2 {
+                font-size: 1.5rem;
+            }
+
+            .service-card h4 {
+                font-size: 1.2rem;
+            }
+
+            .service-card p {
+                font-size: 0.8rem;
+            }
+
+            .service-card img {
+                height: 100px;
+            }
+
+            .video-section video {
+                border-width: 2px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="/logo.png" alt="Logo" />
+                Lynksta
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About us</a></li>
+                    <li class="nav-item"><button class="btn btn-mentor mt-2"
+                            onclick="window.location.href='apply-mentor.html'">Apply as Mentor</button></li>
+                    <li class="nav-item"><button class="btn btn-explore mt-2"
+                            onclick="window.location.href='explore-courses.html'">Explore Courses</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="content">
+        <video autoplay muted loop class="video-background" preload="none" playsinline>
+            <source src="/introvedio.mp4" type="video/mp4">
+        </video>
+        <h1>We develop Deploy Connect Together</h1>
+        <p>Discover our expert services in web design, UI/UX, Automation and IoT for outstanding brands.</p>
+        <button class="btn btn-explore btn-lg mt-2" onclick="window.location.href='explore_product.html'">Explore
+            Products</button>
+        <button class="btn btn-mentor btn-lg mt-2" onclick="window.location.href='explore_services.html'">Explore
+            Services</button>
+        <button class="btn btn-secondary btn-lg mt-2" onclick="window.location.href='for-business.html'">For
+            Business</button>
+    </div>
+    <section class="who-section">
+        <h4>AI FOR ALL STAGES</h4>
+        <h2>Who is Outskill for?</h2>
+        <div class="person-group container-fluid position-relative"
+            style="background-image: url('/img.jpg'); background-size: cover; background-position: center; min-height: 400px; display: flex; justify-content: center; align-items: center;">
+        </div>
+        <div class="company-features container py-4 mt-4 text-white text-center rounded">
+            <h3 class="mb-4">Transform Your Business with Cutting-Edge Technology</h3>
+            <ul class="list-unstyled">
+                <li>Unlock the potential of <strong>Artificial Intelligence</strong>, <strong>Machine Learning</strong>,
+                    <strong>Embedded Systems</strong>, <strong>IoT</strong>, and
+                    <strong>Convolutional Neural Networks (CNN)</strong> to revolutionize your business. Discover our
+                    premium, scalable
+                    solutions designed to automate processes, analyze data with precision, and accelerate your growth in
+                    the
+                    digital era.
+                </li>
+            </ul>
+        </div>
+    </section>
+    <section class="services-section">
+        <h2>Explore Our Services</h2>
+        <div id="servicesCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="row">
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="service-card">
+                                <a href="service-details.html?service=web-development">
+                                    <img src="/webdevelopment.jpg" alt="Web Development" loading="lazy">
+                                    <h4>Web Development</h4>
+                                    <p>Build responsive, high-performance websites tailored to your business needs.</p>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="service-card">
+                                <a href="service-details.html?service=ui-ux-design">
+                                    <img src="/uiux.jpg" alt="UI/UX Design" loading="lazy">
+                                    <h4>UI/UX Design</h4>
+                                    <p>Create intuitive and engaging user interfaces for seamless user experiences.</p>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="service-card">
+                                <a href="service-details.html?service=iot-solutions">
+                                    <img src="/homeautomation.jpg" alt="IoT Solutions" loading="lazy">
+                                    <h4>Home Automation</h4>
+                                    <p>Automate your home for comfort and security.</p>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="service-card">
+                                <a href="service-details.html?service=ai-machine-learning">
+                                    <img src="/officeautomation.jpg" alt="AI & Machine Learning" loading="lazy">
+                                    <h4>Office Automation</h4>
+                                    <p>Smart systems to boost office productivity.</p>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="row">
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="service-card">
+                                <a href="service-details.html?service=embedded-systems">
+                                    <img src="/embedded.jpg" alt="Embedded Systems" loading="lazy">
+                                    <h4>Embedded Systems</h4>
+                                    <p>Design custom embedded solutions for specialized hardware applications.</p>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="service-card">
+                                <a href="service-details.html?service=cloud-integration">
+                                    <img src="/softwaredevelopmet.jpg" alt="Cloud Integration" loading="lazy">
+                                    <h4>Software Development</h4>
+                                    <p>Bespoke software for your business needs.</p>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="service-card">
+                                <a href="service-details.html?service=data-analytics">
+                                    <img src="/Figma.png" alt="Data Analytics" loading="lazy">
+                                    <h4>Figma to Webflow</h4>
+                                    <p>Convert Figma designs to responsive Webflow sites.</p>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="service-card">
+                                <a href="service-details.html?service=cybersecurity">
+                                    <img src="/canva.jpeg" alt="Cybersecurity" loading="lazy">
+                                    <h4>Canva Creation</h4>
+                                    <p>Design graphics and marketing materials.</p>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#servicesCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#servicesCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </section>
+    <section class="video-section">
+        <h1>AI Video And Audio creation</h1>
+        <video autoplay muted loop preload="none" playsinline class="lazy-video">
+            <source src="/Genesis, this movie entirely made by AI, 4K.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="video-content">
+
+            <p>"Unlock the power of Artificial Intelligence and Machine Learning to revolutionize your business. Explore
+                our premium, scalable solutions tailored to automate, analyze, and accelerate your growth."</p>
+        </div>
+    </section>
+    <section class="dashboard-section container">
+        <div class="row g-4">
+            <!-- Left Column -->
+            <section class="dashboard-section container">
+                <!-- Main Heading -->
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold text-white">Lynksta <span class="text-secondary1">AI Agent</span></h2>
+                    <p class="text-secondary small">
+                        Empower your business with intelligent automation, real-time insights, and scalable AI-driven
+                        solutions.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Left Column -->
+                    <div class="col-lg-8 col-md-12">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="card green-card p-4 h-100">
+                                    <div class="badge-custom mb-2">AI Agent Capabilities</div>
+                                    <h4>Build Scalable Product with the Help of our AI-Agent</h4>
+                                    <p class="mt-3">
+                                        Easily scale your resources up or down based on business needs without hardware
+                                        limitations.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="card video-card p-0 h-100">
+                                    <video src="/ai-agnet.mp4" autoplay muted loop preload="none" playsinline class="lazy-video"></video>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="card p-4 h-100">
+                                    <h6 class="text-white">Subscription Successful</h6>
+                                    <p class="text-secondary small mb-1">Today, 09:24</p>
+                                    <h5>Cost-effectiveness</h5>
+                                    <p class="text-white small mb-0">
+                                        Our intelligent AI Agents help automate complex workflows, assist in real-time
+                                        decision making,
+                                        and provide natural conversational support across multiple platforms.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="card p-4 h-100 text-center">
+                                    <h1 class="highlight">90%</h1>
+                                    <div class="stat-bar mt-3">
+                                        <div class="bar" style="animation-delay: 0s;"></div>
+                                        <div class="bar" style="animation-delay: 0.2s;"></div>
+                                        <div class="bar" style="animation-delay: 0.4s;"></div>
+                                        <div class="bar" style="animation-delay: 0.6s;"></div>
+                                        <div class="bar" style="animation-delay: 0.8s;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="col-lg-4 col-md-12">
+                        <div class="card p-4 mb-4">
+                            <ul class="small mb-0">
+                                <li><strong>Smart Automation:</strong> Streamline repetitive tasks using adaptive
+                                    learning models.</li>
+                                <li><strong>Real-Time Insights:</strong> Analyze data instantly and recommend optimal
+                                    actions.</li>
+                                <li><strong>Conversational Support:</strong> Engage customers naturally with
+                                    context-aware interactions.</li>
+                                <li><strong>Seamless Integration:</strong> Connect with your tools and APIs
+                                    effortlessly.</li>
+                            </ul>
+                        </div>
+
+                        <div class="card p-4 bg-white text-dark">
+                            <h5 class="fw-semibold text-white">Analytics and Insights</h5>
+                            <p class="small text-white">
+                                Gain valuable insights through built-in analytics tools, allowing for data-driven
+                                decision-making and optimization.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="digital-section">
+                <!-- Left Content -->
+                <div class="digital-text">
+                    <h1>Why <span>Lynksta ?</span></h1>
+                    <div class="features">
+                        <div class="feature">
+                            <div class="feature-icon"></div>
+                            <div class="feature-content">
+                                <h3>EXPERTISE</h3>
+                                <p>Our team consists of professionals who know the art of combining creativity, design,
+                                    and technology to deliver premium digital solutions.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon"></div>
+                            <div class="feature-content">
+                                <h3>RANGE OF SERVICES</h3>
+                                <p>From branding to AI-driven marketing solutions, we provide a complete suite for your
+                                    growth.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon"></div>
+                            <div class="feature-content">
+                                <h3>EFFECTIVENESS</h3>
+                                <p>We deliver high-performance outcomes that drive measurable success and ensure
+                                    long-term impact.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon"></div>
+                            <div class="feature-content">
+                                <h3>COMMUNITY OF CLIENTS</h3>
+                                <p>Our clients form a strong network of forward-thinking businesses shaping the digital
+                                    world.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="digital-visual">
+                    <div class="sphere"></div>
+                </div>
+            </section>
+
+            <section class="py-5 text-white" style="background-color: #000;">
+                <div class="container py-4">
+                    <div class="text-center mb-5">
+                        <h2 class="fw-bold display-5 glowing-text">Linksta Tap-in</h2>
+                        <p class="text-secondary fs-5">
+                            Smart RFID Verification System — for Schools, Colleges & Workplaces
+                        </p>
+                    </div>
+
+                    <div class="row g-4 align-items-stretch">
+                        <!-- Left Main Card -->
+                        <div class="col-lg-6">
+                            <div class="card1 bg-dark border-0 p-5 rounded-4 h-100 shadow-lg">
+                                <span class="badge bg-danger mb-3 px-3 py-2 fs-6">RFID Technology</span>
+                                <h3 class="fw-bold mb-3">Revolutionize Access with Tap-in</h3>
+                                <p class="text-secondary fs-5 mb-4">
+                                    Experience next-gen verification with our RFID-powered Tap-in system.
+                                    Ensure fast, secure, and contactless check-ins for students, staff,
+                                    and employees — built for scalability and reliability.
+                                </p>
+                                <button class="btn btn-danger px-4 py-2 rounded-pill fw-semibold shadow-sm">Learn
+                                    More</button>
+                            </div>
+                        </div>
+
+                        <!-- Right Video / Image -->
+                        <div class="col-lg-6">
+                            <div class="card1 bg-dark border-0 rounded-4 h-100 overflow-hidden position-relative">
+                                <img src="/tapin.png" alt="RFID Verification"
+                                    class="img-fluid rounded-4 h-100 w-100 object-fit-cover">
+                                <div class="position-absolute top-50 start-50 translate-middle">
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Analytics -->
+                        <div class="col-md-4">
+                            <div class="card1 bg-dark border-0 rounded-4 p-4 shadow-lg h-100">
+                                <h5 class="text-white mb-2">Instant Verification</h5>
+                                <p class="text-secondary mb-3">Tap & Verify in under 2 seconds with zero manual
+                                    entry.</p>
+                                <div class="progress bg-secondary" style="height: 8px;">
+                                    <div class="progress-bar bg-danger" style="width: 98%;"></div>
+                                </div>
+                                <p class="mt-2 text-secondary">System uptime: <span
+                                        class="fw-bold text-danger">98%</span></p>
+                            </div>
+                        </div>
+
+                        <!-- Cost Efficiency -->
+                        <div class="col-md-4">
+                            <div class="card1 bg-dark border-0 rounded-4 p-4 shadow-lg h-100">
+                                <h5 class="text-white mb-2">Cost-effective</h5>
+                                <p class="text-secondary mb-4">
+                                    Reduce manual attendance and security costs with automation.
+                                </p>
+                                <h3 class="fw-bold text-white">Save 70%</h3>
+                                <p class="text-secondary">in time and operational cost yearly.</p>
+                            </div>
+                        </div>
+
+                        <!-- Analytics Insight -->
+                        <div class="col-md-4">
+                            <div class="card1 bg-dark border-0 rounded-4 p-4 shadow-lg h-100">
+                                <h5 class="text-white mb-2">Smart Insights</h5>
+                                <p class="text-secondary">
+                                    Gain real-time analytics on attendance, movement, and access logs
+                                    for better decision-making.
+                                </p>
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <span class="fw-bold fs-4 text-white">90%</span>
+                                    <small class="text-secondary">Accuracy in RFID detection</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Visual -->
+
+            <section class="py-5 text-white text-center" style="background-color: #000;">
+                <div class="container">
+                    <h2 class="fw-bold mb-4 glowing-text">What Our Clients Say</h2>
+                    <p class="mb-5 text-secondary">Real feedback from our valued customers about Lynksta Solutions
+                        services.</p>
+
+                    <div class="row g-4 justify-content-center">
+                        <!-- Testimonial 1 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card bg-dark border-0 p-4 shadow-lg rounded-4 testimonial-card h-100">
+                                <p class="fst-italic mb-4">“Lynksta Solutions transformed the way our business
+                                    operates. The team’s dedication and smart solutions exceeded our expectations.”</p>
+                                <h5 class="fw-bold ">— Sarah Johnson</h5>
+                                <p class="text-secondary mb-0">Founder, EduTech Global</p>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 2 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card bg-dark border-0 p-4 shadow-lg rounded-4 testimonial-card h-100">
+                                <p class="fst-italic mb-4">“Exceptional service! The support and expertise from
+                                    Lynksta Solutions helped us achieve our goals faster than ever.”</p>
+                                <h5 class="fw-bold ">— Aman Verma</h5>
+                                <p class="text-secondary mb-0">Manager, LearnUp Pvt Ltd</p>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 3 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card bg-dark border-0 p-4 shadow-lg rounded-4 testimonial-card h-100">
+                                <p class="fst-italic mb-4">“Professional, reliable, and innovative. Lynksta Solutions
+                                    truly understands what clients need and delivers with precision.”</p>
+                                <h5 class="fw-bold ">— Priya Nair</h5>
+                                <p class="text-secondary mb-0">CEO, SkillEdge Academy</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                
+            </section>
+
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    const companyFeatures = document.querySelector('.company-features');
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('visible');
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    }, {
+                        threshold: 0.2
+                    });
+                    observer.observe(companyFeatures);
+
+                    // Lazy load video when in viewport
+                    const videos = document.querySelectorAll('video');
+                    const videoObserver = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                entry.target.play();
+                            } else {
+                                entry.target.pause();
+                            }
+                        });
+                    }, { threshold: 0.1 });
+                    
+                    videos.forEach(video => {
+                        videoObserver.observe(video);
+                    });
+                });
+            </script>
+</body>
+
+</html>

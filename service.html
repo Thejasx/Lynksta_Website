@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #000;
+            overflow-x: hidden;
+        }
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            will-change: transform; /* Hardware acceleration */
+        }
+        .video-background video {
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+        .services-section {
+            position: relative;
+            z-index: 1;
+            padding: 60px 20px;
+            background: rgba(0, 0, 0, 0.5); /* Slightly lighter overlay to reduce overdraw */
+            margin: 20px auto;
+            border-radius: 10px;
+            max-width: 1200px;
+        }
+        .services-section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #faf6f6;
+        }
+        .service-card {
+            background: #080404;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Lighter shadow for performance */
+            overflow: hidden;
+            transition: transform 0.2s ease;
+            text-align: center;
+            will-change: transform; /* Optimize for hover */
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        .service-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            loading: lazy; /* Lazy load images */
+        }
+        .service-card h4 {
+            margin: 15px 0;
+            color: #f5f6f7;
+        }
+        .service-card p {
+            padding: 0 15px 20px;
+            color: #f0eeee;
+        }
+        .service-card a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        @media (max-width: 768px) {
+            .service-card img {
+                height: 120px;
+            }
+            .service-card h4 {
+                font-size: 1.3rem;
+            }
+            .service-card p {
+                font-size: 0.9rem;
+            }
+        }
+        @media (max-width: 576px) {
+            .service-card img {
+                height: 100px;
+            }
+            .service-card h4 {
+                font-size: 1.2rem;
+            }
+            .service-card p {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="video-background">
+        <video autoplay muted loop playsinline preload="none">
+            <source src="/introvedio.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <div class="services-section">
+        <h2>Explore Our Services</h2>
+        <div class="row">
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="service-card">
+                    <a href="service-details.html?service=web-development">
+                        <img src="/webdevelopment.jpg" alt="Web Development">
+                        <h4>Web Development</h4>
+                        <p>Build responsive, high-performance websites tailored to your business needs.</p>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="service-card">
+                    <a href="service-details.html?service=ui-ux-design">
+                        <img src="/uiux.jpg" alt="UI/UX Design">
+                        <h4>UI/UX Design</h4>
+                        <p>Create intuitive and engaging user interfaces for seamless user experiences.</p>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="service-card">
+                    <a href="service-details.html?service=iot-solutions">
+                        <img src="/homeautomation.jpg" alt="IoT Solutions">
+                        <h4>Home Automation</h4>
+                        <p>Automate your home for comfort and security.</p>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="service-card">
+                    <a href="service-details.html?service=ai-machine-learning">
+                        <img src="/officeautomation.jpg" alt="AI & Machine Learning">
+                        <h4>Office Automation</h4>
+                        <p>Smart systems to boost office productivity.</p>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="service-card">
+                    <a href="service-details.html?service=embedded-systems">
+                        <img src="/embedded.jpg" alt="Embedded Systems">
+                        <h4>Embedded Systems</h4>
+                        <p>Design custom embedded solutions for specialized hardware applications.</p>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="service-card">
+                    <a href="service-details.html?service=cloud-integration">
+                        <img src="/softwaredevelopmet.jpg" alt="Cloud Integration">
+                        <h4>Software Development</h4>
+                        <p>Bespoke software for your business needs.</p>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="service-card">
+                    <a href="service-details.html?service=data-analytics">
+                        <img src="/Figma.png" alt="Data Analytics">
+                        <h4>Figma to Webflow</h4>
+                        <p>Convert Figma designs to responsive Webflow sites.</p>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="service-card">
+                    <a href="service-details.html?service=cybersecurity">
+                        <img src="/canva.jpeg" alt="Cybersecurity">
+                        <h4>Canva Creation</h4>
+                        <p>Design graphics and marketing materials.</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const video = document.querySelector('.video-background video');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        video.play();
+                    } else {
+                        video.pause();
+                    }
+                });
+            }, { threshold: 0.1 });
+            observer.observe(video);
+        });
+    </script>
+</body>
+</html>
